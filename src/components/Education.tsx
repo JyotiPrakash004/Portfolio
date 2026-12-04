@@ -1,84 +1,67 @@
-import { motion } from 'framer-motion';
-import { DisintegrateOnScroll } from './AnimatedSection';
-import { GraduationCap, Calendar, MapPin } from 'lucide-react';
+import SpotlightCard from './SpotlightCard';
+import { technicalPractice } from '@/data/portfolio';
 
 const Education = () => {
   return (
-    <section id="education" className="py-16 md:py-32 relative">
-      {/* Background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-glow-secondary/5 to-transparent pointer-events-none" />
+    <section id="education" className="scroll-mt-16 py-20 md:py-28 border-b border-white/10">
+      <div className="winter-container">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10">
+          {/* Left column: Education */}
+          <div className="lg:col-span-5">
+            <p className="winter-kicker text-primary mb-3">03 / Background</p>
+            <h2 className="winter-heading text-4xl sm:text-5xl mb-8">
+              Education &amp; <span className="text-muted-foreground">Stack</span>
+            </h2>
 
-      <div className="max-w-4xl mx-auto px-4 md:px-6 relative z-10">
-        <DisintegrateOnScroll>
-          <div className="text-center mb-16">
-            <motion.span 
-              className="accent-chip mb-4 inline-flex"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              <GraduationCap className="w-4 h-4" />
-              Academic Background
-            </motion.span>
-            <h2 className="section-title">Education</h2>
-            <p className="section-subtitle mx-auto">
-              My academic foundation in Computer Science and AI
-            </p>
-          </div>
-        </DisintegrateOnScroll>
-
-        <DisintegrateOnScroll>
-          <motion.div
-            className="glass-card-hover rounded-2xl p-8 relative overflow-hidden"
-            whileHover={{ scale: 1.01 }}
-          >
-            {/* Decorative gradient */}
-            <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-primary/10 to-glow-secondary/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-
-            <div className="relative z-10">
-              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-6">
-                <div className="flex items-start gap-4">
-                  <div className="p-3 rounded-xl bg-primary/10 text-primary flex-shrink-0">
-                    <GraduationCap className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-foreground mb-1">
-                      Bachelor of Technology – Computer Science Engineering
-                    </h3>
-                    <p className="text-primary font-medium">
-                      Specialization: AI & Data Science
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-2 text-muted-foreground text-sm bg-muted px-4 py-2 rounded-full flex-shrink-0">
-                  <Calendar className="w-4 h-4" />
-                  Sep 2022 – Present
-                </div>
+            <SpotlightCard className="p-6 sm:p-7 space-y-5">
+              <div className="flex items-center justify-between gap-4 font-mono text-xs">
+                <span className="text-primary">Sep 2022 — Present</span>
+                <span className="text-muted-foreground">Chennai, India</span>
               </div>
 
-              <div className="flex items-center gap-2 text-muted-foreground mb-6">
-                <MapPin className="w-4 h-4 text-primary" />
-                <span>Hindustan Institute of Technology and Science · Chennai, India</span>
+              <div>
+                <h3 className="font-display text-2xl font-semibold text-foreground leading-snug">
+                  B.Tech in Computer Science Engineering
+                </h3>
+                <p className="text-sm font-medium text-primary/90 mt-1">
+                  Specialization in Artificial Intelligence &amp; Data Science
+                </p>
+                <p className="text-xs font-mono text-muted-foreground mt-2">
+                  Hindustan Institute of Technology and Science
+                </p>
               </div>
 
-              <p className="text-muted-foreground leading-relaxed">
-                Currently pursuing a B.Tech degree with specialization in Artificial Intelligence and Data Science, 
-                focusing on machine learning, computer vision, data analysis, and modern software development practices. 
-                Building a strong foundation in both theoretical concepts and practical applications of AI technologies.
+              <p className="text-sm text-muted-foreground leading-relaxed pt-4 border-t border-white/10">
+                Coursework and applied lab work centered on machine learning, computer vision, deep learning,
+                data analysis, and full-stack software engineering.
               </p>
+            </SpotlightCard>
+          </div>
 
-              <div className="mt-6 pt-6 border-t border-border">
-                <div className="flex flex-wrap gap-3">
-                  <span className="skill-chip">Machine Learning</span>
-                  <span className="skill-chip">Computer Vision</span>
-                  <span className="skill-chip">Data Analysis</span>
-                  <span className="skill-chip">Deep Learning</span>
-                  <span className="skill-chip">Software Development</span>
-                </div>
-              </div>
+          {/* Right column: Core Stack & Tooling */}
+          <div className="lg:col-span-7 flex flex-col justify-end">
+            <div className="mb-4 flex items-baseline justify-between">
+              <h3 className="winter-kicker text-foreground">Core Stack &amp; Tooling</h3>
+              <span className="font-mono text-[11px] text-muted-foreground">Applied across shipped work</span>
             </div>
-          </motion.div>
-        </DisintegrateOnScroll>
+
+            <div className="space-y-3">
+              {technicalPractice.map((row) => (
+                <SpotlightCard
+                  key={row.area}
+                  className="p-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline"
+                >
+                  <div className="sm:col-span-4 font-mono text-xs uppercase tracking-[0.08em] text-primary">
+                    {row.area}
+                  </div>
+                  <div className="sm:col-span-8 text-sm text-muted-foreground leading-relaxed">
+                    {row.items}
+                  </div>
+                </SpotlightCard>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -1,101 +1,178 @@
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { useState, useEffect } from 'react';
-import { Download } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowUpRight, Command, Menu, Snowflake, X } from 'lucide-react';
+import Shuffle from './Shuffle';
+import { contactDetails } from '@/data/portfolio';
+import { SnowMode } from './SnowCanvas';
 
 const navLinks = [
-  { label: 'About', href: '#about' },
+  { label: 'Work', href: '#projects' },
   { label: 'Experience', href: '#experience' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Education', href: '#education' },
+  { label: 'Background', href: '#education' },
   { label: 'Contact', href: '#contact' },
 ];
 
-const Navbar = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const { scrollY } = useScroll();
-  
-  const backgroundColor = useTransform(
-    scrollY,
-    [0, 100],
-    ['rgba(13, 17, 23, 0)', 'rgba(13, 17, 23, 0.8)']
-  );
+interface NavbarProps {
+  onOpenCommand: () => void;
+  snowMode: SnowMode;
+  onCycleSnow: () => void;
+}
 
-  const backdropBlur = useTransform(
-    scrollY,
-    [0, 100],
-    ['blur(0px)', 'blur(20px)']
-  );
+const Navbar = ({ onOpenCommand, snowMode, onCycleSnow }: NavbarProps) => {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+  const handleNavClick = (href: string) => {
+    setMobileOpen(false);
+    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const snowLabel = snowMode === 'calm' ? 'Calm' : snowMode === 'blizzard' ? 'Blizzard' : 'Off';
+
   return (
-    <motion.nav
-      className="fixed top-0 left-0 right-0 z-50 border-b transition-colors duration-300"
-      style={{
-        backgroundColor,
-        backdropFilter: backdropBlur,
-        borderColor: isScrolled ? 'hsl(var(--border) / 0.5)' : 'transparent',
-      }}
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
+    <header
+      className={`sticky top-0 z-40 transition-colors duration-200 ${
+        scrolled
+          ? 'bg-background/85 backdrop-blur-md border-b border-white/10'
+          : 'bg-background/40 backdrop-blur-sm border-b border-transparent'
+      }`}
     >
-      <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-        <motion.a
+      <div className="winter-container h-16 flex items-center justify-between gap-4">
+        <a
           href="#"
-          className="text-xl font-bold gradient-text"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
           onClick={(e) => {
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
+          className="font-display font-bold text-xl tracking-[-0.03em] text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md"
+          aria-label="Jyoti Prakash — Back to top"
         >
-          JP
-        </motion.a>
+          <Shuffle
+            text="JP."
+            effect="slide"
+            shuffleDirection="right"
+            duration={0.35}
+            animationMode="evenodd"
+            shuffleTimes={1}
+            ease="power3.out"
+            stagger={0.03}
+            threshold={0.1}
+            triggerOnce={true}
+            triggerOnHover={true}
+            hoverRadius={0}
+            motionBlur={false}
+            respectReducedMotion={true}
+          />
+        </a>
 
-        <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((link, index) => (
-            <motion.button
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7">
+          {navLinks.map((link) => (
+            <button
               key={link.label}
-              onClick={() => scrollToSection(link.href)}
-              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors link-underline"
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1, duration: 0.4 }}
-              whileHover={{ y: -2 }}
+              type="button"
+              onClick={() => handleNavClick(link.href)}
+              className="winter-link text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
             >
               {link.label}
-            </motion.button>
+            </button>
           ))}
+        </nav>
+
+        <div className="hidden md:flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={onCycleSnow}
+            title={`Snowfall: ${snowLabel} (click to switch)`}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-white/10 bg-card/70 text-xs font-mono text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <Snowflake
+              className={`w-3.5 h-3.5 ${snowMode === 'off' ? 'opacity-40' : 'text-primary'}`}
+            />
+            <span>{snowLabel}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenCommand}
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-white/10 bg-card/70 text-xs font-mono text-muted-foreground hover:text-foreground hover:border-white/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            aria-label="Open quick command palette"
+          >
+            <Command className="w-3.5 h-3.5 text-primary" />
+            <span>K</span>
+          </button>
+
+          <a
+            href={contactDetails.resumeUrl}
+            download
+            className="frost-button text-xs uppercase tracking-[0.08em] px-4 py-2"
+          >
+            Resume
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </a>
         </div>
 
-        <motion.a
-          href="/resume.pdf"
-          download
-          className="btn-primary text-sm"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-        >
-          <Download className="w-4 h-4" />
-          Resume
-        </motion.a>
+        <div className="flex md:hidden items-center gap-2">
+          <button
+            type="button"
+            onClick={onOpenCommand}
+            className="p-2 rounded-lg border border-white/10 bg-card/80 text-muted-foreground hover:text-foreground"
+            aria-label="Open command palette"
+          >
+            <Command className="w-4 h-4" />
+          </button>
+          <button
+            type="button"
+            className="p-2 text-foreground border border-white/10 bg-card/80 rounded-lg hover:bg-secondary/60"
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen((prev) => !prev)}
+          >
+            {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+          </button>
+        </div>
       </div>
-    </motion.nav>
+
+      {mobileOpen && (
+        <div className="md:hidden border-t border-white/10 bg-card/95 backdrop-blur-xl">
+          <div className="winter-container py-4 flex flex-col gap-3">
+            {navLinks.map((link) => (
+              <button
+                key={link.label}
+                type="button"
+                onClick={() => handleNavClick(link.href)}
+                className="text-left py-2 text-sm font-medium text-foreground border-b border-white/5 last:border-b-0"
+              >
+                {link.label}
+              </button>
+            ))}
+            <div className="flex items-center gap-2 pt-2">
+              <button
+                type="button"
+                onClick={onCycleSnow}
+                className="slate-button flex-1 text-xs font-mono"
+              >
+                <Snowflake className="w-3.5 h-3.5 text-primary" />
+                Snow: {snowLabel}
+              </button>
+              <a
+                href={contactDetails.resumeUrl}
+                download
+                className="frost-button flex-1 text-xs uppercase tracking-[0.08em]"
+              >
+                Resume
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+    </header>
   );
 };
 

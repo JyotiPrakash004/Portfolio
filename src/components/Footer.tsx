@@ -1,23 +1,11 @@
-import { motion } from 'framer-motion';
-import { Heart } from 'lucide-react';
-
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="py-8 border-t border-border">
-      <div className="max-w-6xl mx-auto px-4 md:px-6">
-        <motion.div 
-          className="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-        >
-          <p>© {currentYear} Jyoti Prakash. All rights reserved.</p>
-          <p className="flex items-center gap-1">
-            Made with <Heart className="w-4 h-4 text-primary fill-primary" /> using React & Framer Motion
-          </p>
-        </motion.div>
+    <footer className="border-t border-white/10 py-8">
+      <div className="winter-container flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs font-mono text-muted-foreground">
+        <p>© {currentYear} Jyoti Prakash</p>
+        <p>Press Ctrl+K for quick navigation · Chennai, IN</p>
       </div>
     </footer>
   );
